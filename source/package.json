@@ -1,0 +1,14 @@
+{
+  "name": "halo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "devDependencies": {
+    "@fontsource-variable/anybody": "5.3.1",
+    "@fontsource-variable/mona-sans": "5.3.1",
+    "esbuild": "0.28.2",
+    "subset-font": "2.10.0",
+    "three": "0.188.0"
+  }
+}

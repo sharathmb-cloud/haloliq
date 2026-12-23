@@ -1,0 +1,14 @@
+import fs from 'fs'; import esbuild from 'esbuild'; import subset from 'subset-font';
+const r = f => fs.readFileSync('src/' + f, 'utf8');
+if (!fs.existsSync('vendor.min.js') || process.argv.includes('--vendor')) await esbuild.build({ entryPoints: ['src/vendor.js'], bundle: true, minify: true, format: 'iife', globalName: 'THREE', outfile: 'vendor.min.js', legalComments: 'none', target: 'es2020' });
+const cs = Array.from({ length: 95 }, (_, i) => String.fromCharCode(32 + i)).join('') + '’‘“”–—·°×→←…©µ';
+const font = async (f, o, out) => { if (!fs.existsSync(out)) fs.writeFileSync(out, await subset(fs.readFileSync(f), cs, o)); return fs.readFileSync(out).toString('base64'); };
+const any = await font('node_modules/@fontsource-variable/anybody/files/anybody-latin-standard-normal.woff2', { targetFormat: 'woff2', variationAxes: { wght: { min: 200, max: 500 } } }, 'any.woff2');
+const mona = await font('node_modules/@fontsource-variable/mona-sans/files/mona-sans-latin-standard-normal.woff2', { targetFormat: 'woff2', variationAxes: { wght: { min: 380, max: 600 }, wdth: 100 } }, 'mona.woff2');
+const three = '/*! three.js r188 — MIT License, (c) three.js authors */\n' + fs.readFileSync('vendor.min.js', 'utf8').replace(/<\/script/g, '<\\/script');
+const app = ['01-util.js', '02-glsl.js', '03-model.js', '04-sky.js', '05-post.js', '06-cymatic.js', '07-main.js', '08-score.js', '09-ui.js', '10-sound.js', '11-loop.js'].filter(f => fs.existsSync('src/' + f)).map(r).join('\n');
+const rel = !process.env.DEV ? app.replace(/\/\*DEV\*\/[\s\S]*?\/\*END\*\//g, '') : app;
+const css = r('style.css').replace('ANYBODY64', any).replace('MONA64', mona);
+let h = r('index.src.html'); const put = (k, v) => { h = h.split(k).join(v); };
+put('/*CSS*/', css); put('<!--BODY-->', r('body.html')); put('/*VENDOR*/', three); put('/*APP*/', rel);
+const out = process.env.OUT || '../index.html'; fs.writeFileSync(out, h); console.log(out, (h.length / 1024).toFixed(0) + ' KB', 'app', (app.length / 1024).toFixed(0), 'three', (three.length / 1024).toFixed(0), 'fonts', ((any.length + mona.length) / 1024).toFixed(0));
