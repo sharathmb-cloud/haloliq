@@ -1,0 +1,47 @@
+<header class="bar">
+  <a class="mark" href="#first-light" aria-label="HALO, back to the start"><svg viewBox="0 0 172 40" aria-hidden="true"><path d="M0 0h10v14.9h17.6V0h10v40h-10V22.9H0V40zM0 14.9h10v8H0zM0 0h10v40H0z"/><path d="M43.4 40V19.6a19.6 19.6 0 0 1 39.2 0V40h-10v-7.4H53.4V40zm10-15.4h19.2v-5a9.6 9.6 0 0 0-19.2 0z" fill-rule="evenodd"/><path d="M89 0h10v31.2h18.4V40H89z"/><circle class="o" cx="142" cy="20" r="20"/></svg></a>
+  <div class="acts">
+    <button class="btn" id="snd" type="button" aria-pressed="false" data-glass><span>Sound</span> <span class="st">off</span></button>
+    <button class="btn date" type="button" data-ics data-glass>Save the date</button>
+  </div>
+</header>
+
+<main id="film">
+  <section id="first-light" class="cue hero" data-in="-1" data-out=".62" data-hold="0">
+    <h1 class="vh">HALO</h1>
+    <p class="body l">Over-ear wireless headphones. Machined aluminium, woven yarn and a single drop of glass.</p>
+    <p class="body r">Arriving 2 August 2027</p>
+  </section>
+
+  <section class="cue left mid" data-in="1.36" data-out="1.98"><h2 class="wave">Ice bends sunlight<br>into a ring.</h2><p class="body">The angle is always 22 degrees. The ring is called a halo.</p></section>
+  <section class="cue right mid" data-in="2.12" data-out="2.72"><h2 class="wave">We made one<br>for sound.</h2></section>
+
+  <section id="metal" class="cue left low" data-in="3.02" data-out="3.92"><h2 class="wave">Cut from solid.</h2><p class="body">The ring starts as a 412 gram block of aluminium and leaves the mill at 14. It has no seams, because nothing was ever joined.</p></section>
+  <section id="weave" class="cue right low" data-in="4.32" data-out="5.12"><h2 class="wave">Woven, not<br>wrapped.</h2><p class="body">Eight-ply yarn over slow-recovery foam. It breathes like a shirt, it washes like one, and magnets hold it in place.</p></section>
+  <section id="glass" class="cue left top" data-in="5.6" data-out="6.86"><h2 class="wave">A drop that<br>holds still.</h2><p class="body">The touch surface keeps the shape a liquid finds on its own. Circle it for volume. Tap to pause. Rest a palm on it to let the room in.</p></section>
+
+  <section id="inside" class="cue left top" data-in="7.72" data-out="9.86"><h2 class="wave">Ten parts, one axis.</h2></section>
+  <div id="parts" aria-hidden="true"></div>
+  <ol class="vh" id="partlist"></ol>
+
+  <section id="eclipse" class="cue low center" data-in="10.6" data-out="11.22"><h2 class="wave jitter">Now cover the noise.</h2></section>
+  <section class="cue low center dark" data-in="12.78" data-out="13.2"><h2 class="wave s">You can’t see the corona<br>until something covers the sun.</h2></section>
+  <section class="cue low center dark" data-in="13.34" data-out="13.84"><h2 class="wave s">You can’t hear the music<br>until something covers the noise.</h2></section>
+
+  <section id="sound" class="cue sound dark" data-in="14.4" data-out="15.98"><div class="hz" aria-hidden="true"><span id="hz">55</span><small>Hz</small></div><div class="say"><h2 class="wave s">Every note has a shape.</h2><p class="body">Play a tone through a film of liquid and it settles into a figure, a different one for each pitch. This is what reaches your ear, with nothing in the way.</p></div></section>
+
+  <section id="finishes" class="cue left mid" data-in="17.42" data-out="18.42"><h2 class="wave">Three kinds<br>of daylight.</h2>
+    <div class="fin" role="radiogroup" aria-label="Finish" data-glass data-frost="2.6"><button type="button" role="radio" aria-checked="true" data-f="0">Dawn</button><button type="button" role="radio" aria-checked="false" data-f="1">Noon</button><button type="button" role="radio" aria-checked="false" data-f="2">Totality</button></div>
+    <p class="body" id="fnote" aria-live="polite">Raw aluminium, oat yarn</p></section>
+
+  <section id="numbers" class="cue nums right mid" data-in="18.74" data-out="19.2"><h2 class="vh">Specifications</h2>
+    <dl><div><dt>Battery</dt><dd>41 hours</dd></div><div><dt>Five-minute charge</dt><dd>6 hours</dd></div><div><dt>Weight</dt><dd>268 grams</dd></div><div><dt>Driver</dt><dd>40 mm, copper-coated</dd></div><div><dt>Noise cancelling</dt><dd>Eight microphones</dd></div><div><dt>Connection</dt><dd>Bluetooth 6, lossless USB-C</dd></div><div><dt>Repair</dt><dd>One screwdriver, every part</dd></div></dl></section>
+
+  <section id="date" class="cue end dark" data-in="20.02" data-out="99"><h2 class="vh">HALO arrives 2 August 2027</h2>
+    <p class="body l">On 2 August 2027 the Moon will cover the Sun for more than six minutes over Luxor. HALO arrives the same day.</p>
+    <div class="buy"><p class="price">$549</p><button class="btn big" type="button" data-ics data-glass data-frost="2.2">Save the date</button></div></section>
+</main>
+
+<nav class="beads" aria-label="Chapters"></nav>
+<p class="vh" role="status" id="status"></p>
+<noscript><p class="nojs">HALO is told in real-time 3D and needs JavaScript. Over-ear wireless headphones, arriving 2 August 2027, $549.</p></noscript>
